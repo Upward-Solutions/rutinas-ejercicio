@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4285f4">
+    <title>Rutinas de Entrenamiento</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/favicon.ico">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+</head>
+<body>
+    <div id="app">
+        <h1>Rutinas de Entrenamiento</h1>
+        
+        <div class="action-buttons">
+            <button id="openExerciseModalBtn" class="action-button">Crear Ejercicio</button>
+            <button id="openRoutineModalBtn" class="action-button">Crear Rutina</button>
+        </div>
+        
+        <div class="container">
+            <div class="section">
+                <h2>Ejercicios</h2>
+                <div id="exercisesList" class="exercises-container" ondragover="event.preventDefault()" ondrop="handleDrop(event, null)">
+                    <!-- Los ejercicios se agregarán aquí dinámicamente -->
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Rutinas</h2>
+                <div id="routinesList" class="routines-container">
+                    <!-- Las rutinas se agregarán aquí dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Ejercicios -->
+    <div id="exerciseModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Nuevo Ejercicio</h2>
+            <form id="exerciseForm">
+                <div class="form-group">
+                    <label for="exerciseName">Nombre:</label>
+                    <input type="text" id="exerciseName" name="exerciseName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="duration">Duración (mm:ss):</label>
+                    <div class="time-input">
+                        <input type="number" id="durationMinutes" name="durationMinutes" min="0" max="59" placeholder="00" required>
+                        <span>:</span>
+                        <input type="number" id="durationSeconds" name="durationSeconds" min="0" max="59" placeholder="00" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rest">Descanso (mm:ss):</label>
+                    <div class="time-input">
+                        <input type="number" id="restMinutes" name="restMinutes" min="0" max="59" placeholder="00" required>
+                        <span>:</span>
+                        <input type="number" id="restSeconds" name="restSeconds" min="0" max="59" placeholder="00" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="action-button">Guardar</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal para Rutinas -->
+    <div id="routineModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Nueva Rutina</h2>
+            <form id="routineForm">
+                <div class="form-group">
+                    <label for="routineName">Nombre:</label>
+                    <input type="text" id="routineName" name="routineName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="routineDescription">Descripción:</label>
+                    <textarea id="routineDescription" name="routineDescription" rows="3" required></textarea>
+                </div>
+                
+                <button type="submit" class="action-button">Guardar</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal para Editar Ejercicio -->
+    <div id="editExerciseModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Editar Ejercicio</h2>
+            <form id="editExerciseForm">
+                <input type="hidden" id="editExerciseId">
+                <div class="form-group">
+                    <label for="editExerciseName">Nombre:</label>
+                    <input type="text" id="editExerciseName" name="editExerciseName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editDuration">Duración (mm:ss):</label>
+                    <div class="time-input">
+                        <input type="number" id="editDurationMinutes" name="editDurationMinutes" min="0" max="59" placeholder="00" required>
+                        <span>:</span>
+                        <input type="number" id="editDurationSeconds" name="editDurationSeconds" min="0" max="59" placeholder="00" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editRest">Descanso (mm:ss):</label>
+                    <div class="time-input">
+                        <input type="number" id="editRestMinutes" name="editRestMinutes" min="0" max="59" placeholder="00" required>
+                        <span>:</span>
+                        <input type="number" id="editRestSeconds" name="editRestSeconds" min="0" max="59" placeholder="00" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="action-button">Actualizar</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal para Editar Rutina -->
+    <div id="editRoutineModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Editar Rutina</h2>
+            <form id="editRoutineForm">
+                <input type="hidden" id="editRoutineId">
+                <div class="form-group">
+                    <label for="editRoutineName">Nombre:</label>
+                    <input type="text" id="editRoutineName" name="editRoutineName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editRoutineDescription">Descripción:</label>
+                    <textarea id="editRoutineDescription" name="editRoutineDescription" rows="3" required></textarea>
+                </div>
+                
+                <button type="submit" class="action-button">Actualizar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Ejecución de Rutina -->
+    <div id="executionModal" class="modal">
+        <div class="modal-content execution-content">
+            <span class="close-button">&times;</span>
+            <div id="countdownContainer">
+                <h2 id="countdownTitle">Preparados</h2>
+                <div id="countdown" class="countdown">5</div>
+            </div>
+            <div id="exerciseContainer" style="display: none;">
+                <div class="exercise-name-container">
+                    <h2 id="exerciseName" class="exercise-execution-title"></h2>
+                </div>
+                <div id="exerciseTimer" class="countdown"></div>
+            </div>
+            <div id="restContainer" style="display: none;">
+                <h2 class="rest-title">Descanso</h2>
+                <div id="restTimer" class="countdown"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker registrado con éxito:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Error al registrar el Service Worker:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

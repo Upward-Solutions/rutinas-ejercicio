@@ -1,0 +1,2 @@
+This is a placeholder for the 192x192 icon.
+Please replace this file with a proper PNG icon of size 192x192 pixels.

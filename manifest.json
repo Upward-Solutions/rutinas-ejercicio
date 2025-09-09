@@ -1,0 +1,16 @@
+{
+    "name": "Rutinas de Entrenamiento",
+    "short_name": "Rutinas",
+    "description": "Aplicación para gestionar rutinas y ejercicios de entrenamiento",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#4285f4",
+    "icons": [
+        {
+            "src": "icons/favicon.ico",
+            "sizes": "16x16",
+            "type": "image/x-icon"
+        }
+    ]
+}
