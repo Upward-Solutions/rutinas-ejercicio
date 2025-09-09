@@ -48,12 +48,25 @@
                 </div>
                 
                 <div class="form-group">
+                    <label for="exerciseType">Tipo de ejercicio:</label>
+                    <select id="exerciseType" name="exerciseType" onchange="toggleExerciseFields()">
+                        <option value="time">Por tiempo</option>
+                        <option value="reps">Por repeticiones</option>
+                    </select>
+                </div>
+                
+                <div id="timeFields" class="form-group">
                     <label for="duration">Duración (mm:ss):</label>
                     <div class="time-input">
                         <input type="number" id="durationMinutes" name="durationMinutes" min="0" max="59" placeholder="00" required>
                         <span>:</span>
                         <input type="number" id="durationSeconds" name="durationSeconds" min="0" max="59" placeholder="00" required>
                     </div>
+                </div>
+                
+                <div id="repsFields" class="form-group" style="display: none;">
+                    <label for="repetitionCount">Número de repeticiones:</label>
+                    <input type="number" id="repetitionCount" name="repetitionCount" min="1" value="10" required>
                 </div>
                 
                 <div class="form-group">
@@ -84,6 +97,11 @@
                 <div class="form-group">
                     <label for="routineDescription">Descripción:</label>
                     <textarea id="routineDescription" name="routineDescription" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="routineRepetitions">Repeticiones:</label>
+                    <input type="number" id="routineRepetitions" name="routineRepetitions" min="1" value="1" required>
                 </div>
                 
                 <button type="submit" class="action-button">Guardar</button>
@@ -141,6 +159,11 @@
                 <div class="form-group">
                     <label for="editRoutineDescription">Descripción:</label>
                     <textarea id="editRoutineDescription" name="editRoutineDescription" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editRoutineRepetitions">Repeticiones:</label>
+                    <input type="number" id="editRoutineRepetitions" name="editRoutineRepetitions" min="1" value="1" required>
                 </div>
                 
                 <button type="submit" class="action-button">Actualizar</button>

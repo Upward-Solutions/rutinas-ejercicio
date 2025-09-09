@@ -109,6 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: Date.now().toString(),
             name,
             description,
+            repetitions: parseInt(document.getElementById('routineRepetitions').value) || 1,
             exercises: [],
             createdAt: new Date()
         };
@@ -170,18 +171,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const id = document.getElementById('editRoutineId').value;
         const name = document.getElementById('editRoutineName').value;
         const description = document.getElementById('editRoutineDescription').value;
+        const repetitions = parseInt(document.getElementById('editRoutineRepetitions').value) || 1;
         
-        // Encontrar la rutina
-        const routine = routines.find(r => r.id === id);
-        if (!routine) return;
-        
-        // Actualizar los datos de la rutina
-        routine.name = name;
-        routine.description = description;
-        
-        // Guardar los cambios
-        localStorage.setItem('routines', JSON.stringify(routines));
-        
+        // Encontrar la rutina y actualizarla
+        const routineIndex = routines.findIndex(r => r.id === id);
+        if (routineIndex !== -1) {
+            routines[routineIndex].name = name;
+            routines[routineIndex].description = description;
+            routines[routineIndex].repetitions = repetitions;
+            
+            // Guardar los cambios
+            localStorage.setItem('routines', JSON.stringify(routines));
+        }
         // Actualizar la interfaz
         refreshUI();
         
@@ -470,6 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('editRoutineId').value = routine.id;
         document.getElementById('editRoutineName').value = routine.name;
         document.getElementById('editRoutineDescription').value = routine.description;
+        document.getElementById('editRoutineRepetitions').value = routine.repetitions || 1;
         
         // Mostrar el modal
         openModal(editRoutineModal);
@@ -653,7 +655,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // Guardar la rutina actual y reiniciar el índice
         currentRoutineExecution = {
             routine,
-            exercises: routineExercises
+            exercises: routineExercises,
+            currentRepetition: 1,
+            totalRepetitions: routine.repetitions || 1
         };
         currentExerciseIndex = 0;
         
@@ -693,10 +697,24 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Función para iniciar un ejercicio
     function startExercise() {
-        if (!currentRoutineExecution || 
-            currentExerciseIndex >= currentRoutineExecution.exercises.length) {
+        if (!currentRoutineExecution) {
             finishRoutine();
             return;
+        }
+        
+        // Verificar si hemos terminado todos los ejercicios de la repetición actual
+        if (currentExerciseIndex >= currentRoutineExecution.exercises.length) {
+            // Verificar si hay más repeticiones pendientes
+            if (currentRoutineExecution.currentRepetition < currentRoutineExecution.totalRepetitions) {
+                // Incrementar el contador de repeticiones y reiniciar el índice de ejercicios
+                currentRoutineExecution.currentRepetition++;
+                currentExerciseIndex = 0;
+                // Continuar automáticamente sin mostrar mensaje
+            } else {
+                // Todas las repeticiones completadas, finalizar la rutina
+                finishRoutine();
+                return;
+            }
         }
         
         const countdownContainer = document.getElementById('countdownContainer');
@@ -807,10 +825,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // Función para finalizar la rutina
     function finishRoutine() {
         clearInterval(timerInterval);
+        
+        // Mostrar mensaje de finalización con información de repeticiones si está disponible
+        if (currentRoutineExecution) {
+            const totalReps = currentRoutineExecution.totalRepetitions;
+            const completedReps = currentRoutineExecution.currentRepetition;
+            alert(`¡Rutina completada! ${completedReps === totalReps ? `Se completaron las ${totalReps} repeticiones.` : `Se completaron ${completedReps} de ${totalReps} repeticiones.`}`);
+        } else {
+            alert('¡Rutina completada!');
+        }
+        
+        // Reiniciar variables
         currentRoutineExecution = null;
         currentExerciseIndex = 0;
         closeModal(executionModal);
-        alert('¡Rutina completada!');
     }
     
     // Cargar datos guardados al iniciar
